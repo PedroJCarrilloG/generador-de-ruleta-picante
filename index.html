@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ruleta Premium</title>
+<style>
+body {
+  background: #000;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+
+h1 {
+  color: gold;
+}
+
+input, button {
+  padding: 10px;
+  margin: 5px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  background: gold;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+#wheel {
+  margin: 30px auto;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 5px solid gold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 3s ease-out;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 20px;
+  color: gold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎡 Ruleta Premium</h1>
+
+<input id="playerInput" placeholder="Nombre jugador">
+<button onclick="addPlayer()">Añadir</button>
+
+<div id="players"></div>
+
+<h2 id="turn"></h2>
+
+<div id="wheel">Girar</div>
+
+<button onclick="spin()">Girar Ruleta</button>
+<button onclick="resetGame()">Reiniciar</button>
+
+<div id="result"></div>
+
+<script>
+let players = [];
+let current = 0;
+
+const items = [
+"💰 1€","💰 2€","💰 3€","💰 4€","💰 5€",
+"🎬 Cine","🎭 Teatro","🏖 Playa","🌳 Picnic","🍽 Cena",
+
+"Salir en pelotas a la terraza",
+"Zona atrevida derecha",
+"Zona atrevida izquierda",
+"Beso en la boca derecha",
+"5 segundos de ron",
+"3 segundos tequila",
+"Dar prenda íntima izquierda",
+"Decir algo erótico al oído",
+"Sexo oral (2 derecha)",
+"Lamer cuello izquierda"
+];
+
+function addPlayer(){
+  let input = document.getElementById("playerInput");
+  if(input.value && players.length < 20){
+    players.push(input.value);
+    input.value = "";
+    renderPlayers();
+    updateTurn();
+  }
+}
+
+function renderPlayers(){
+  document.getElementById("players").innerHTML =
+    players.map((p,i)=> (i===current?"👉 ":"")+p).join("<br>");
+}
+
+function updateTurn(){
+  if(players.length>0){
+    document.getElementById("turn").innerText =
+      "Turno de: " + players[current];
+  }
+}
+
+function spin(){
+  if(players.length === 0) return;
+
+  let wheel = document.getElementById("wheel");
+  let deg = Math.floor(Math.random()*3600);
+  wheel.style.transform = "rotate("+deg+"deg)";
+
+  let index = Math.floor(Math.random()*items.length);
+
+  setTimeout(()=>{
+    document.getElementById("result").innerText =
+      players[current] + " → " + items[index];
+
+    current = (current+1) % players.length;
+    renderPlayers();
+    updateTurn();
+  },3000);
+}
+
+function resetGame(){
+  players = [];
+  current = 0;
+  document.getElementById("players").innerHTML="";
+  document.getElementById("turn").innerText="";
+  document.getElementById("result").innerText="";
+}
+</script>
+
+</body>
+</html>
